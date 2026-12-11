@@ -46,16 +46,16 @@ I'm a **3rd-year Software Engineering student** (full scholarship, GPA 3.78/4.00
 | 🔬 Research | 🛠️ Engineering |
 |---|---|
 | Re-implement landmark papers from scratch and **compare my numbers with the paper's**, including where I fall short and why. | Turn models into tested, containerized, observable services with CI. |
-| Multiple seeds, ablations, confidence intervals, multiple-testing corrections. | Async inference, RAG, agents with human approval, multi-tenant isolation. |
-| Write down scope: what was reproduced, what was only implemented, what was not run. | Evaluation harnesses and regression gates that decide whether a change ships. |
+| Preregistration, multiple seeds, ablations, confidence intervals, multiple-testing corrections. | Async inference, RAG, agents with human approval, multi-tenant isolation. |
+| Write down scope: what was reproduced, what was only implemented, what was not run. | Evaluation harnesses, load tests and regression gates that decide whether a change ships. |
 
 > *"If I can't build it from scratch, I don't understand it yet."* 🧩
 
 ```python
 class BartuOnder:
     role      = "AI/ML Engineer  →  AI Researcher"
-    research  = ["Paper reproduction", "Evaluation & statistics", "LLMs & Transformers"]
-    building  = ["Evaluated agentic systems", "RAG", "End-to-end ML products"]
+    research  = ["LLM fine-tuning & reasoning", "Preregistered replication", "Evaluation & statistics"]
+    building  = ["Evaluated agentic systems", "RAG", "Training-to-serving ML systems"]
     next_step = "PhD in AI 🇺🇸"
 
     def philosophy(self):
@@ -389,6 +389,11 @@ Reading papers, re-implementing them, and deciding with statistics whether a cla
 
 <p>
   <img src="https://img.shields.io/badge/Paper_Reproduction-F1C40F?style=flat-square&labelColor=555"/>
+  <img src="https://img.shields.io/badge/Preregistration-D35400?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Multi--seed_Replication-16A085?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Variance_Components_(REML)-7D3C98?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Paired_Bootstrap-2874A6?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Scientific_Writing_(LaTeX)-008080?style=flat-square&logo=latex&logoColor=white"/>
   <img src="https://img.shields.io/badge/Ablation_Studies-E67E22?style=flat-square"/>
   <img src="https://img.shields.io/badge/Hypothesis_Testing-1ABC9C?style=flat-square"/>
   <img src="https://img.shields.io/badge/Multiple_Testing_Correction-8E44AD?style=flat-square"/>
@@ -399,7 +404,7 @@ Reading papers, re-implementing them, and deciding with statistics whether a cla
   <img src="https://img.shields.io/badge/Probability_%26_Statistics-C0392B?style=flat-square"/>
 </p>
 
-See [📄 Paper Reproductions](#-paper-reproductions) and the [🔬 AxiomForge](#-axiomforge-ai-research-agent).
+See the [📑 LongCoT paper](#-longcot-research-paper), [🌍 NMT Lab](#-nmt-lab-turkish-to-english-translation), [📄 Paper Reproductions](#-paper-reproductions) and [🔬 AxiomForge](#-axiomforge-ai-research-agent).
 
 </details>
 
@@ -409,8 +414,11 @@ See [📄 Paper Reproductions](#-paper-reproductions) and the [🔬 AxiomForge](
 
 | Area | Topics & tools |
 |---|---|
-| **Deep Learning** | PyTorch, Transformers, CNNs / ResNets, Vision Transformers (ViT), MobileNet, DeBERTa, transfer learning, mixed-precision (bf16) training |
-| **LLMs & fine-tuning** | Hugging Face Transformers, **LoRA / PEFT**, GLUE-style evaluation, embeddings and semantic search, structured outputs |
+| **Deep Learning** | PyTorch, Transformers (decoder-only and encoder-decoder), CNNs / ResNets, Vision Transformers (ViT), MobileNet, DeBERTa, transfer learning, mixed-precision (bf16) training |
+| **LLMs & fine-tuning** | Hugging Face Transformers, full fine-tuning and **LoRA / PEFT** (Qwen2.5, RoBERTa, GPT-2), long chain-of-thought data, math-answer verification, GLUE-style evaluation, embeddings and semantic search, structured outputs |
+| **Training & inference systems** | **DDP / FSDP** scaling, FlashAttention-2 / SDPA, `torch.compile` and the PyTorch profiler, custom **Triton GPU kernels**, KV cache, **vLLM** |
+| **Model compression** | **Knowledge distillation**, **FP8** and **AWQ 4-bit** quantization (llm-compressor), CTranslate2 export and int8 |
+| **NLP & translation** | Neural machine translation, SentencePiece (BPE / Unigram), beam search, BLEU / chrF++ (sacreBLEU), COMET |
 | **GenAI / RAG** | Hybrid retrieval (vectors + full text), reranking, chunking, faithfulness checks, retrieval evaluation (Hit@k, MRR, document recall), vector stores (pgvector, Qdrant, Chroma) |
 | **Agentic AI** | Tool calling, ReAct, planning, memory, reflection, **LangGraph** (human-in-the-loop interrupts, checkpoints), **MCP**, multi-agent routing, policy critics, LLM guardrails |
 | **Agent evaluation** | Scenario suites with expected end states, pass^k reliability, LLM-judge calibration, red-teaming, regression gates in CI |
@@ -422,6 +430,7 @@ See [📄 Paper Reproductions](#-paper-reproductions) and the [🔬 AxiomForge](
   <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy"/>
   <img src="https://img.shields.io/badge/pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="pandas"/>
   <img src="https://img.shields.io/badge/Hugging_Face-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="Hugging Face"/>
+  <img src="https://img.shields.io/badge/vLLM-5A32A3?style=for-the-badge" alt="vLLM"/>
 </p>
 
 </details>
@@ -432,13 +441,13 @@ See [📄 Paper Reproductions](#-paper-reproductions) and the [🔬 AxiomForge](
 
 Models that only live in notebooks don't count. I train → track → containerize → serve → monitor.
 
-- 📈 **Experiment tracking:** MLflow
+- 📈 **Experiment tracking:** MLflow, Weights & Biases
 - 🐳 **Containers:** Docker, Docker Compose
-- ☁️ **Cloud:** AWS
-- ⚡ **Inference:** async inference queues (Celery + RabbitMQ), ONNX Runtime, Redis caching
-- 🔭 **Observability:** OpenTelemetry traces, LangSmith, cost and latency tracking
+- ☁️ **Cloud & GPUs:** AWS, rented GPU training on RunPod with a cost ledger
+- ⚡ **Inference:** vLLM, **NVIDIA Triton Inference Server**, CTranslate2, micro-batching, async inference queues (Celery + RabbitMQ), ONNX Runtime, Redis caching
+- 🔭 **Observability:** OpenTelemetry traces, LangSmith, Prometheus metrics, cost and latency tracking
 - 🧰 **Sandboxed execution:** running agent-generated experiment code in isolated sandboxes (E2B)
-- ✅ **CI & quality:** GitHub Actions, Pytest, Ruff, mypy, Playwright browser tests, Locust load tests, evaluation gates
+- ✅ **CI & quality:** GitHub Actions, Pytest, Ruff, mypy, Playwright browser tests, Locust load tests, evaluation gates, uv lockfiles, pre-commit
 - 🗄️ **Model & artifact hosting:** Hugging Face Hub
 
 <p>
@@ -488,6 +497,7 @@ I build AI products, so I also care about securing them.
 <p>
   <img src="https://skillicons.dev/icons?i=python,ts,bash,git,github,linux&perline=6" alt="Languages and tools"/>
   <img src="https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=postgresql&logoColor=white" alt="SQL"/>
+  <img src="https://img.shields.io/badge/LaTeX-008080?style=for-the-badge&logo=latex&logoColor=white" alt="LaTeX"/>
 </p>
 
 </details>
