@@ -4,7 +4,7 @@
 <img src="https://capsule-render.vercel.app/api?type=waving&height=240&color=0:0f0c29,50:302b63,100:24c6dc&text=Bartu%20%C3%96nder&fontColor=ffffff&fontSize=64&fontAlignY=36&desc=AI%20Researcher%20in%20the%20making%20%C2%B7%20AI%2FML%20Engineer%20by%20craft&descSize=20&descAlignY=58&animation=fadeIn" alt="Bartu Önder banner" width="100%"/>
 
 <a href="https://github.com/bartuonder">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3200&pause=900&color=24C6DC&center=true&vCenter=true&width=760&lines=%F0%9F%A7%A0+Deep+Learning+%C2%B7+PyTorch+%C2%B7+Transformers;%F0%9F%93%84+Reproducing+papers%3A+paper+%E2%86%92+code+%E2%86%92+verified+numbers;%F0%9F%94%AC+Agents+that+test+ML+claims+with+statistics;%F0%9F%A4%96+RAG+%C2%B7+Agentic+AI+%C2%B7+LangGraph+%C2%B7+Evals;%E2%9A%99%EF%B8%8F+Training+%E2%86%92+Serving+%E2%86%92+Monitoring+%28MLOps%29;%F0%9F%8E%93+Aiming+for+a+PhD+in+AI+in+the+USA" alt="Typing animation"/>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3200&pause=900&color=24C6DC&center=true&vCenter=true&width=760&lines=%F0%9F%A7%A0+Deep+Learning+%C2%B7+PyTorch+%C2%B7+Transformers;%F0%9F%93%91+Preprint%3A+long+chain-of-thought+in+small+models;%F0%9F%93%84+Reproducing+papers%3A+paper+%E2%86%92+code+%E2%86%92+verified+numbers;%F0%9F%94%AC+Agents+that+test+ML+claims+with+statistics;%F0%9F%A4%96+RAG+%C2%B7+Agentic+AI+%C2%B7+LangGraph+%C2%B7+Evals;%E2%9A%99%EF%B8%8F+Training+%E2%86%92+Serving+%E2%86%92+Monitoring+%28MLOps%29;%F0%9F%8E%93+Aiming+for+a+PhD+in+AI+in+the+USA" alt="Typing animation"/>
 </a>
 
 <br/>
@@ -24,7 +24,9 @@
 <br/><br/>
 
 <sub>
-<a href="#-flagship-project-axiomforge">⭐ Flagship</a> ·
+<a href="#-longcot-research-paper">📑 LongCoT paper</a> ·
+<a href="#-nmt-lab-turkish-to-english-translation">🌍 NMT Lab</a> ·
+<a href="#-axiomforge-ai-research-agent">🔬 AxiomForge</a> ·
 <a href="#-paper-reproductions">📄 Paper reproductions</a> ·
 <a href="#-agentic-ai-and-rag-systems">🤖 Agentic AI &amp; RAG</a> ·
 <a href="#-from-scratch-implementations">🧮 From scratch</a> ·
@@ -62,9 +64,95 @@ class BartuOnder:
 
 ---
 
-## ⭐ Flagship Project: [AxiomForge](https://github.com/bartuonder/AxiomForge)
+## 📑 LongCoT Research Paper
 
-> **Replicate machine-learning claims with statistics, not with a language model.** 🔬
+> **Long chain-of-thought degradation in small models: how much is seed noise, truncation and adapter choice?** 📄
+
+My first research preprint, written as an independent researcher: a **preregistered, multi-seed replication** of [Luo et al. (arXiv:2506.07712)](https://arxiv.org/abs/2506.07712). I fine-tuned **Qwen2.5-0.5B-Instruct** on long reasoning traces from OpenR1-Math-220k, with full fine-tuning and with LoRA, on **3 data subsets × 2 training seeds**, and fixed the decision rules with git tags **before** evaluating any trained model. No new method is proposed: the question is how far the published effect holds up under proper statistics.
+
+<p>
+  <a href="https://doi.org/10.5281/zenodo.25069535"><img src="https://img.shields.io/badge/📄_Paper_(Zenodo_preprint)-24c6dc?style=for-the-badge" alt="Paper"/></a>
+  <a href="https://github.com/bartuonder/longcot-noise-floor/blob/main/paper/longcot-noise-floor-paper.pdf"><img src="https://img.shields.io/badge/📕_PDF-302b63?style=for-the-badge" alt="PDF"/></a>
+  <a href="https://github.com/bartuonder/longcot-noise-floor"><img src="https://img.shields.io/badge/⭐_Repository-0f0c29?style=for-the-badge" alt="Repository"/></a>
+  <a href="https://huggingface.co/datasets/Bartu0nder/longcot-noise-floor-generations"><img src="https://img.shields.io/badge/🤗_Generations_&_data-FFD21E?style=for-the-badge" alt="Dataset"/></a>
+  <a href="https://doi.org/10.5281/zenodo.25068432"><img src="https://img.shields.io/badge/DOI_(code)-10.5281%2Fzenodo.25068432-1682D4?style=for-the-badge" alt="Code DOI"/></a>
+</p>
+
+Accuracy on MATH-500 (base model **30.8 %**), differences in percentage points with 95 % intervals:
+
+| 🧪 Question | ⚖️ Verdict | 📊 Measured result |
+|---|---|---|
+| Does the degradation appear again? | ✅ Supported | Full fine-tuning **−16.9** [−17.7, −16.0], LoRA **−17.5** [−18.4, −16.6] |
+| Is run-to-run variation larger than evaluation noise? | 🟡 Partly | Six runs per type could not separate the two |
+| Does LoRA degrade less than full fine-tuning? | ❌ Not supported | LoRA minus full: −0.6 [−1.7, +0.5] |
+| Is it caused by answers that never finish? | ✅ Truncation-dominated | By the preregistered accounting, yes, **but** continuing to 32,768 tokens recovers only +0.27 points (full) |
+| What does a correct answer cost? | 💸 More in 15 / 15 runs | **11.9× to 18.1×** the tokens of the base model |
+| Are the long traces themselves to blame? *(post-hoc)* | 🔍 Exploratory | Fine-tuning on **short** solutions loses accuracy too: long traces add no further loss in this recipe |
+
+**🔑 What makes it rigorous**
+
+- 🔒 **Preregistration:** verdict rules are in git before the results ([`docs/prereg.md`](https://github.com/bartuonder/longcot-noise-floor/blob/main/docs/prereg.md)); everything added later is labelled post-hoc.
+- 🔢 **No hand-typed numbers:** every number in the paper comes from a generated macro, and an audit script recomputes them from the raw files.
+- ♻️ **Reproducible on a CPU:** `make reproduce-analysis` downloads the released generations and rebuilds tables, figures and paper sources.
+- ⚙️ **Systems work too:** attention backends, `torch.compile`, a custom Triton kernel, DDP vs. FSDP scaling, vLLM serving and FP8 / AWQ quantization, for about **$109** of rented GPU time.
+- 📏 **Honest limits:** one 0.5B model, one training-set size, one benchmark; the 1.5B check is a single run and the short-solution control is exploratory.
+
+<p>
+  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Qwen2.5-615CED?style=flat-square"/>
+  <img src="https://img.shields.io/badge/LoRA_%2F_PEFT-FFD21E?style=flat-square&logo=huggingface&logoColor=black"/>
+  <img src="https://img.shields.io/badge/vLLM-5A32A3?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Triton_kernels-EE4C2C?style=flat-square"/>
+  <img src="https://img.shields.io/badge/DDP_%2F_FSDP-76B900?style=flat-square&logo=nvidia&logoColor=white"/>
+  <img src="https://img.shields.io/badge/LaTeX-008080?style=flat-square&logo=latex&logoColor=white"/>
+</p>
+
+---
+
+## 🌍 NMT Lab: Turkish to English Translation
+
+> **From a from-scratch Transformer to a load-tested server.** 🔁
+
+A research-engineering study of Turkish → English machine translation with an **encoder-decoder Transformer written from scratch in PyTorch**, trained on the small WMT16 corpus. One pipeline covers the whole path: tokenizer study → teacher → knowledge distillation → CTranslate2 export and quantization → FastAPI / Triton serving → load tests, with a results file behind every number.
+
+<p>
+  <a href="https://github.com/bartuonder/tr-en-nmt-lab"><img src="https://img.shields.io/badge/⭐_Repository-24c6dc?style=for-the-badge" alt="Repository"/></a>
+  <a href="https://github.com/bartuonder/tr-en-nmt-lab/blob/main/docs/report.md"><img src="https://img.shields.io/badge/📄_Technical_Report-302b63?style=for-the-badge" alt="Technical report"/></a>
+  <a href="https://huggingface.co/Bartu0nder/tr-en-nmt"><img src="https://img.shields.io/badge/🤗_Models-FFD21E?style=for-the-badge" alt="Models"/></a>
+</p>
+
+| 🧪 Question | 📊 Measured result |
+|---|---|
+| BPE or Unigram, 8k to 32k pieces? | Larger vocabularies did not help. Unigram's one chrF++ win (+0.51 at 32k) **disappears in BLEU** (−1.00) |
+| Does distillation help small students? | **Yes for two of three** (3+3: 40.26 → 40.91 chrF++; 6+1: 39.61 → 40.51), no clear difference for 6+2 |
+| What does int8 quantization cost? | About **4× smaller** with little quality change, but slower than float32 on one-sentence latency |
+| Does the exported model match PyTorch? | Greedy output identical on all sampled sentences; beam output differs because the decoders stop differently |
+| What does batching buy under load? | About **10× throughput** with 64 clients: **181** vs. 17 requests / s |
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/bartuonder/tr-en-nmt-lab/main/docs/figures/pareto.png" alt="Translation quality against latency for the teacher and student models" width="640"/>
+  <br/>
+  <sub>Quality against latency for the teacher and its students.</sub>
+</div>
+
+<br/>
+
+📏 **Honest limits:** about 200k sentence pairs and one GPU, so quality stays well below systems pretrained on far more data (teacher chrF++ 44.00 vs. 53.48 for NLLB-200-600M, shown side by side in the repo).
+
+<p>
+  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white"/>
+  <img src="https://img.shields.io/badge/SentencePiece-4285F4?style=flat-square"/>
+  <img src="https://img.shields.io/badge/CTranslate2-2E86C1?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Triton_Inference_Server-76B900?style=flat-square&logo=nvidia&logoColor=white"/>
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white"/>
+</p>
+
+---
+
+## 🔬 AxiomForge: AI Research Agent
+
+> **Replicate machine-learning claims with statistics, not with a language model.** [**AxiomForge**](https://github.com/bartuonder/AxiomForge) 🔬
 
 An autonomous **AI research agent** that reads a claim (or an arXiv link), tests it on many real datasets inside a sandbox, and lets **Python, not the LLM, decide the verdict**. The research agent then proposes its own follow-up hypotheses and tests them on datasets it has never seen.
 
@@ -151,7 +239,7 @@ An autonomous **AI research agent** that reads a claim (or an arXiv link), tests
 
 ## 🤖 Agentic AI and RAG Systems
 
-Agents and retrieval systems that are **measured, not just demoed**: each one ships with an evaluation harness, a red-team set and numbers that link back to the run that produced them. My flagship, [**AxiomForge**](#-flagship-project-axiomforge), belongs here too.
+Agents and retrieval systems that are **measured, not just demoed**: each one ships with an evaluation harness, a red-team set and numbers that link back to the run that produced them. [**AxiomForge**](#-axiomforge-ai-research-agent) belongs here too.
 
 <table>
   <tr>
@@ -311,7 +399,7 @@ Reading papers, re-implementing them, and deciding with statistics whether a cla
   <img src="https://img.shields.io/badge/Probability_%26_Statistics-C0392B?style=flat-square"/>
 </p>
 
-See [📄 Paper Reproductions](#-paper-reproductions) and the [⭐ flagship](#-flagship-project-axiomforge).
+See [📄 Paper Reproductions](#-paper-reproductions) and the [🔬 AxiomForge](#-axiomforge-ai-research-agent).
 
 </details>
 
